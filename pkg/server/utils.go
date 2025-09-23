@@ -11,12 +11,12 @@ func parseLocToProtocolLoc(loc *parser.FileLocation) *protocol.Location {
 		URI: uri,
 		Range: protocol.Range{
 			Start: protocol.Position{
-				Line:      protocol.UInteger(loc.LineStart),
-				Character: protocol.UInteger(loc.PosStart),
+				Line:      protocol.UInteger(loc.LinePos.LineStart),
+				Character: protocol.UInteger(loc.LinePos.PosStart),
 			},
 			End: protocol.Position{
-				Line:      protocol.UInteger(loc.LineEnd),
-				Character: protocol.UInteger(loc.PosEnd),
+				Line:      protocol.UInteger(loc.LinePos.LineEnd),
+				Character: protocol.UInteger(loc.LinePos.PosEnd),
 			},
 		},
 	}

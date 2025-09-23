@@ -11,12 +11,16 @@ type TypedArgument struct {
 	Type string
 }
 
-type FileLocation struct {
-	FileName  string
+type LinePos struct {
 	LineStart int
 	PosStart  int
 	LineEnd   int
 	PosEnd    int
+}
+
+type FileLocation struct {
+	FileName string
+	LinePos  *LinePos
 }
 
 type FunctionDefinition struct {
@@ -47,14 +51,11 @@ func NewFunctionDefinition(stmt *pg_query.RawStmt, filename string, content stri
 
 	nameStart := strings.Index(stmtStr, name) + int(stmtStart)
 	nameEnd := nameStart + len(name)
-	lineStart, posStart, lineEnd, posEnd := absoluteRangeToLineLocations(content, nameStart, nameEnd)
-	if lineStart > -1 && lineEnd > -1 {
+	linePos := absoluteRangeToLineLocations(content, nameStart, nameEnd)
+	if linePos != nil {
 		def.Locations = append(def.Locations, &FileLocation{
-			FileName:  filename,
-			LineStart: lineStart,
-			PosStart:  posStart,
-			LineEnd:   lineEnd,
-			PosEnd:    posEnd,
+			FileName: filename,
+			LinePos:  linePos,
 		})
 	}
 
